@@ -20,4 +20,12 @@ barplot!(ax, 1:length(feature_names), corr_values, color = :skyblue)
 f
 
 # Based on the analysis, selecting 1stFlrSF, GrLivArea, GarageCars, TotalBathrooms, Age as features
-selected_features = [:1stFlrSF, :GrLivArea, :GarageCars, :TotalBathrooms, :Age, :SalePrice]
+threshold = 0.6
+high_corr_features = [k for (k,v) in correlations if abs(v) > threshold]
+selected_features = vcat(high_corr_features, ["SalePrice"])
+push!(selected_features)
+unique(selected_features)  # Ensure no duplicates
+
+selected_data = data[:,selected_features[1:end-1]]
+
+# Ensure SalePrice is the last column
