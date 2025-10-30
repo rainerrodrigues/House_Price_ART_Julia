@@ -20,7 +20,7 @@ barplot!(ax, 1:length(feature_names), corr_values, color = :skyblue)
 f
 
 # Based on the analysis, selecting 1stFlrSF, GrLivArea, GarageCars, TotalBathrooms, Age as features
-threshold = 0.6
+threshold = 0.7
 high_corr_features = [k for (k,v) in correlations if abs(v) > threshold]
 selected_features = vcat(high_corr_features, ["SalePrice"])
 push!(selected_features)
